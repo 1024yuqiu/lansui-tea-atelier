@@ -1,37 +1,39 @@
 # Lansui Tea Atelier · 岚穗茶序
 
-The website of Lansui, a fictional tea brand — "from the mountains, into everyday life". A complete brand site: story, product lines, journal, downloadable guides and partnership contact, built as a server-rendered Next.js site.
+English version: [README.en.md](README.en.md)
 
-**Live demo**: https://tea.lazysudo.cn
+虚构茶品牌岚穗的网站——「源于山野，归于日常」。一个品牌站点：品牌故事、产品线、日志、可下载的指南和合作联系方式，用服务端渲染的 Next.js 构建。
+
+**在线演示**：https://tea.lazysudo.cn
 
 ![Lansui Tea Atelier](images/og.png)
 
-## Contents
+## 内容
 
-- **Home** — brand story, signature products, tea ritual, journal highlights
-- **About** — origin, craft and the people behind the brand
-- **Products** — four teas with individual pages (green, black, oolong-style cold brew, jasmine), plus gift sets
-- **Journal** — brand stories and seasonal notes, with category filtering
-- **Downloads** — product guide and partner guide (PDF)
-- **Contact** — partnership and retail inquiries
-- **Privacy / Terms** — standard policy pages
+- **首页**——品牌故事、招牌产品、茶仪式、日志精选
+- **关于**——起源、工艺和品牌背后的人
+- **产品**——四款茶，各有独立页面（绿茶、红茶、乌龙风味冷泡、茉莉花茶），外加礼盒套装
+- **日志**——品牌故事和时令笔记，可按分类筛选
+- **下载**——产品指南和合作伙伴指南（PDF）
+- **联系**——合作与零售咨询
+- **隐私 / 条款**——常规政策页面
 
-## Repository contents
+## 仓库内容
 
-- `source/` — **the full Next.js source code** of the site (App Router front end, admin console, API routes, auth and SQLite data layer). Run it with `npm install && npm run dev` inside `source/`. The admin account is seeded on first start: set `ADMIN_PASSWORD` to choose the initial password, or one is generated randomly and printed once in the server log; the first sign-in always forces a password change. There is no hardcoded demo credential.
-- The repository root mirrors the production build of the live site:
+- `source/`——站点的 Next.js 源码（App Router 前端、管理后台、API 路由、鉴权和 SQLite 数据层）。在 `source/` 里运行 `npm install && npm run dev` 即可。管理员账号在首次启动时初始化：设置 `ADMIN_PASSWORD` 可指定初始密码，不设置则随机生成并在服务器日志里只打印一次；首次登录强制改密。没有写死的演示凭据。
+- 仓库根目录是线上站点的生产构建镜像：
 
-  - Page HTML for every public route (`index.html`, `about/`, `products/`, `news/`, `downloads/`, `contact/`, `privacy/`, `terms/`)
-  - `_next/static/` — the build's CSS and JavaScript chunks
-  - `images/` — the brand's SVG artwork and social image
-  - `downloads/` — the two PDF guides served by the site
+  - 每个公开路由的页面 HTML（`index.html`、`about/`、`products/`、`news/`、`downloads/`、`contact/`、`privacy/`、`terms/`）
+  - `_next/static/`——构建出的 CSS 和 JavaScript 分块
+  - `images/`——品牌的 SVG 图稿和社交分享图
+  - `downloads/`——站点提供的两份 PDF 指南
 
-Font subset files from the build are not included; the live site serves the complete experience. The export uses absolute `/_next/…` asset paths, so opening `index.html` by double-clicking will not render correctly — use the live demo, or serve this folder locally (for example `npx serve .`) and open it over HTTP.
+构建的字体子集文件未包含在内；线上站点提供完整体验。导出使用绝对路径 `/_next/…` 引用资源，所以双击打开 `index.html` 无法正确渲染——请看在线演示，或在本地托管这个文件夹（例如 `npx serve .`）后通过 HTTP 打开。
 
-## Tech stack
+## 技术栈
 
 Next.js (App Router, server-rendered) · React · Noto Serif SC
 
-## Disclaimer
+## 免责声明
 
-Portfolio demo project. "Lansui Tea Atelier" is a fictional brand; all products, stories and data are invented for demonstration.
+作品集演示项目。「Lansui Tea Atelier」是虚构品牌；全部产品、故事和数据均为演示而虚构。
