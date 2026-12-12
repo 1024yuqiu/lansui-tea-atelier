@@ -1,0 +1,6 @@
+import type { Metadata } from 'next';
+import { Mail, MapPin, Clock3 } from 'lucide-react';
+import { PageIntro } from '@/components/ui';
+import ContactForm from '@/components/contact-form';
+export const metadata: Metadata = { title: '联系与合作', description: '与岚穗茶序沟通原叶茶采购、茶饮门店合作、企业茶礼定制与茶事空间需求。' };
+export default async function Contact({ searchParams }: { searchParams: Promise<{ interest?: string; product?: string; request?: string }> }) { const { interest, product, request } = await searchParams; return <><PageIntro crumb="联系与合作" title="联系与合作">说明使用场景、预计数量与风味偏好，体验选样咨询流程；本站不提供真实交易或预约。</PageIntro><section className="container contact-layout"><aside className="contact-aside"><div className="contact-info"><div><Mail size={19}/><span><small>品牌邮箱（虚构示意）</small><b>hello@lansui.example</b></span></div><div><MapPin size={19}/><span><small>岚穗茶事空间（虚构）</small><b>杭州 · 上城区（虚构设定）</b></span></div><div><Clock3 size={19}/><span><small>沟通时间（演示设定）</small><b>工作日 09:00–18:00</b></span></div></div><div className="contact-promise"><img src="/images/leaf.svg" width="80" height="96" alt=""/><p>选样沟通分三步：<br/>说明场景、记录测试、确认规格。</p></div></aside><ContactForm interest={interest} product={product} deletionRequest={request === "delete"}/></section></>; }
