@@ -1,0 +1,17 @@
+import { launchBrowser } from './browser.mjs';
+import { fontCSS } from './fonts.mjs';
+import { writeFile,mkdir } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
+import path from 'node:path';
+await mkdir('.cache',{recursive:true});
+const illustration=pathToFileURL(path.resolve('public/images/tea-mountains.svg')).href;
+const html=`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><style>${fontCSS}*{box-sizing:border-box}body{margin:0;background:#f6f6ef;color:#294638;font-family:'Noto Serif SC',serif;width:1200px;height:630px}.copy{position:absolute;left:60px;top:60px;width:370px}.name{font-size:31px;letter-spacing:5px}.english{font-size:13px;letter-spacing:2px;margin-top:7px}.title{font-size:52px;line-height:1.65;margin:62px 0 24px;letter-spacing:4px}.note{font-size:14px;color:#526047;line-height:2}.art{position:absolute;left:480px;top:55px;width:665px;height:520px;object-fit:cover;border-radius:130px 4px 4px 4px}.footer{position:absolute;left:60px;bottom:38px;font-size:12px;color:#526047}</style></head><body><div class="copy"><div class="name">岚穗茶序</div><div class="english">Lansui Tea Atelier</div><div class="title">山间好茶，<br>回到日常。</div><div class="note">原叶茶 / 茶饮基底 / 企业茶礼</div></div><img class="art" src="${illustration}" alt="原创茶山插画"><div class="footer">虚构品牌作品集演示，与任何真实企业无关</div></body></html>`;
+await writeFile('.cache/og.html',html);
+const browser=await launchBrowser();
+const page=await browser.newPage({viewport:{width:1200,height:630},deviceScaleFactor:1});
+await page.goto(pathToFileURL(path.resolve('.cache/og.html')).href);
+await page.evaluate(()=>document.fonts.ready);
+await page.evaluate(()=>Promise.all([...document.images].map(image=>image.decode())));
+await page.screenshot({path:'public/images/og.png'});
+await browser.close();
+console.log('Generated original SVG/CSS share preview: 1200 x 630.');
